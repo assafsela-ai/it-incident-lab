@@ -174,6 +174,7 @@ function showSolution(solution) {
 }
 
 async function reveal() {
+  if (state.pending) return;
   if (state.solution) {
     const wasHidden = $("solution").hidden;
     $("solution").hidden = !wasHidden;
@@ -230,6 +231,7 @@ async function selectCase(id) {
   const request = ++state.request;
   const origin = document.activeElement?.dataset.case;
   state.pending = true;
+  $("reveal").disabled = true;
   $("lab").setAttribute("aria-busy", "true");
   try {
     const [incident, guide] = await Promise.all([
@@ -266,10 +268,8 @@ async function selectCase(id) {
     requestAnimationFrame(() => $("case-title").classList.add("enter"));
   } catch {
     if (request !== state.request) return;
-    if (state.case && !state.solution) {
-      $("reveal").disabled = false;
-      text("solution-status", "");
-    }
+    if (state.case) $("reveal").disabled = false;
+    if (state.case && !state.solution) text("solution-status", "");
     showLoadError(id);
   } finally {
     if (request === state.request) {
