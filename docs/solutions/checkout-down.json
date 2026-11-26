@@ -1,0 +1,17 @@
+{
+  "answer": "key",
+  "title": "The payment key rotated. Two workers kept the old one.",
+  "explanation": "The provider accepted the new key and rejected the retired key. Some requests still landed on workers that held the old key. That explains the partial outage across both checkout versions.",
+  "refs": [
+    "E03",
+    "E04",
+    "E05",
+    "E06"
+  ],
+  "next": "Compare the loaded key ID across workers. After the configuration is refreshed, verify that test payment requests succeed on each worker.",
+  "feedback": {
+    "release": "E03 shows failed payments on both versions, which weakens the release hypothesis.",
+    "key": "E04 and E05 tie the 401 responses to workers on the retired key. E06 shows requests on the new key succeeding.",
+    "provider": "E06 shows that the provider answered. The responses depend on the key used."
+  }
+}

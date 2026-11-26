@@ -1,0 +1,137 @@
+{
+  "id": "checkout-down",
+  "name": "Checkout down",
+  "tag": "Payment failures",
+  "severity": "SEV 1",
+  "signal": "Checkout error rate",
+  "unit": "%",
+  "peak": "42%",
+  "baseline": "0.4% baseline",
+  "axis": [
+    "50%",
+    "25%",
+    "0%"
+  ],
+  "description": "Customers can browse and add items to their cart, but many payments are failing. The alert fired at 14:09 UTC.",
+  "timeline": [
+    [
+      "14:00",
+      0.4
+    ],
+    [
+      "14:02",
+      0.5
+    ],
+    [
+      "14:04",
+      0.4
+    ],
+    [
+      "14:06",
+      0.5
+    ],
+    [
+      "14:08",
+      7
+    ],
+    [
+      "14:10",
+      24
+    ],
+    [
+      "14:12",
+      42
+    ],
+    [
+      "14:14",
+      38
+    ],
+    [
+      "14:16",
+      41
+    ]
+  ],
+  "max": 50,
+  "change": 3,
+  "signalEvidence": "E01",
+  "changeEvidence": "E02",
+  "window": "14:00–14:16 UTC",
+  "services": [
+    [
+      "Storefront",
+      "Healthy",
+      "E03"
+    ],
+    [
+      "Checkout",
+      "Degraded",
+      "E01"
+    ],
+    [
+      "Payment",
+      "Degraded",
+      "E04"
+    ],
+    [
+      "Provider",
+      "Reachable",
+      "E06"
+    ]
+  ],
+  "evidence": [
+    {
+      "id": "E01",
+      "time": "14:09",
+      "kind": "Metric",
+      "title": "Checkout errors spike",
+      "summary": "Failures start in the payment stage.",
+      "source": "Checkout · metrics",
+      "raw": "14:06  checkout_error_rate=0.5%\n14:09  alert=checkout_error_rate_high\n14:12  checkout_error_rate=42%\n14:12  error_stage=payment\n14:12  cart_error_rate=0.3%"
+    },
+    {
+      "id": "E02",
+      "time": "14:06",
+      "kind": "Change",
+      "title": "Checkout v2.18 rolls out",
+      "summary": "The rollout started shortly before the first errors.",
+      "source": "Checkout · release record",
+      "raw": "14:06  service=checkout rollout=v2.18\n14:08  traffic_on_new_version=50%\n14:10  change=update order summary layout\n14:10  payment_client_version=unchanged"
+    },
+    {
+      "id": "E03",
+      "time": "14:11",
+      "kind": "Trace",
+      "title": "Both checkout versions fail",
+      "summary": "Failures appear on the new and the previous version.",
+      "source": "Storefront → Checkout · traces",
+      "raw": "14:11:10  checkout=v2.17  cart=ok  payment=failed\n14:11:11  checkout=v2.18  cart=ok  payment=failed\n14:11:12  checkout=v2.18  cart=ok  payment=ok\n14:11:13  checkout=v2.17  cart=ok  payment=ok"
+    },
+    {
+      "id": "E04",
+      "time": "14:12",
+      "kind": "Log",
+      "title": "Provider rejects some requests",
+      "summary": "The payment worker received an authentication error.",
+      "source": "Payment · worker logs",
+      "raw": "14:12:04  pod=pay-02  key_id=key-a  provider_status=401\n14:12:05  pod=pay-03  key_id=key-b  provider_status=200\n14:12:06  pod=pay-04  key_id=key-a  provider_status=401"
+    },
+    {
+      "id": "E05",
+      "time": "14:07",
+      "kind": "Change",
+      "title": "Payment sign-in key rotates",
+      "summary": "The provider retired the old key. Some workers still report it.",
+      "source": "Payment · change log",
+      "raw": "14:07  active_key=key-b  previous_key=key-a  grace_period=0\n14:08  pay-02 key_id=key-a   pay-03 key_id=key-b\n14:08  pay-04 key_id=key-a   pay-01 key_id=key-b"
+    },
+    {
+      "id": "E06",
+      "time": "14:14",
+      "kind": "Trace",
+      "title": "The payment provider answers",
+      "summary": "Requests reach the same endpoint. Responses differ by key ID.",
+      "source": "Payment → Provider · traces",
+      "raw": "14:14  provider=/charge  rtt_ms=84  key_id=key-a  status=401\n14:14  provider=/charge  rtt_ms=82  key_id=key-b  status=200\n14:14  provider_status_page=operational"
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "id": "search-slowdown",
+  "name": "Search slowdown",
+  "tag": "High latency",
+  "severity": "SEV 2",
+  "signal": "Search p95 latency",
+  "unit": " ms",
+  "peak": "1,820 ms",
+  "baseline": "185 ms baseline",
+  "axis": [
+    "2,000",
+    "1,000",
+    "0 ms"
+  ],
+  "description": "Most searches still return results, but many take much longer than usual. Users first reported the issue at 09:19 UTC.",
+  "timeline": [
+    [
+      "09:10",
+      185
+    ],
+    [
+      "09:12",
+      188
+    ],
+    [
+      "09:14",
+      183
+    ],
+    [
+      "09:16",
+      192
+    ],
+    [
+      "09:18",
+      540
+    ],
+    [
+      "09:20",
+      1250
+    ],
+    [
+      "09:22",
+      1820
+    ],
+    [
+      "09:24",
+      1650
+    ],
+    [
+      "09:26",
+      1420
+    ]
+  ],
+  "max": 2000,
+  "change": 3,
+  "signalEvidence": "E01",
+  "changeEvidence": "E05",
+  "window": "09:10–09:26 UTC",
+  "services": [
+    [
+      "Storefront",
+      "Healthy",
+      "E02"
+    ],
+    [
+      "Search API",
+      "Degraded",
+      "E01"
+    ],
+    [
+      "Catalog DB",
+      "Degraded",
+      "E04"
+    ],
+    [
+      "Storage",
+      "Healthy",
+      "E06"
+    ]
+  ],
+  "evidence": [
+    {
+      "id": "E01",
+      "time": "09:19",
+      "kind": "Metric",
+      "title": "Search latency rises",
+      "summary": "The slowest five percent of searches take over one second.",
+      "source": "Search API · metrics",
+      "raw": "09:16  search_p95_ms=192  requests_per_min=718\n09:20  search_p95_ms=1250 requests_per_min=722\n09:22  search_p95_ms=1820 requests_per_min=716"
+    },
+    {
+      "id": "E02",
+      "time": "09:21",
+      "kind": "Trace",
+      "title": "The delay is in the database",
+      "summary": "Most of the time is spent waiting for catalog queries.",
+      "source": "Search API → Catalog DB · traces",
+      "raw": "09:21:03  trace=s83  total_ms=1700\n09:21:03  api_work_ms=46\n09:21:03  catalog_query_ms=1615\n09:21:03  response_ms=39"
+    },
+    {
+      "id": "E03",
+      "time": "09:15",
+      "kind": "Change",
+      "title": "Storefront CSS ships",
+      "summary": "The release touched presentation files. The search request mix stayed steady.",
+      "source": "Storefront · release record",
+      "raw": "09:15  service=storefront  release=3.26\nchanged_files: search-panel.css, colors.css\nrequest_mix=steady"
+    },
+    {
+      "id": "E04",
+      "time": "09:22",
+      "kind": "Log",
+      "title": "Live queries wait for a write lock",
+      "summary": "Blocked searches share a lock held by the catalog import.",
+      "source": "Catalog DB · wait log",
+      "raw": "09:22:04  wait=lock  query=search-products  duration_ms=1550\n09:22:04  blocking_job=catalog-import-214  table=products\n09:22:05  wait=lock  query=search-products  duration_ms=1622\n09:22:05  blocking_job=catalog-import-214  table=products"
+    },
+    {
+      "id": "E05",
+      "time": "09:16",
+      "kind": "Change",
+      "title": "Catalog import starts",
+      "summary": "The scheduled job moved into business hours and is still active.",
+      "source": "Catalog · job history",
+      "raw": "09:16  job=catalog-import-214  state=running\nschedule_override=09:16  usual_start=02:00\nbatch_mode=single_transaction"
+    },
+    {
+      "id": "E06",
+      "time": "09:24",
+      "kind": "Metric",
+      "title": "Storage latency stays steady",
+      "summary": "Storage reads are normal while database lock waits rise.",
+      "source": "Catalog storage · metrics",
+      "raw": "09:14  storage_read_p95_ms=4  lock_wait_p95_ms=8\n09:24  storage_read_p95_ms=4  lock_wait_p95_ms=1470"
+    }
+  ]
+}

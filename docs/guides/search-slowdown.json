@@ -1,0 +1,41 @@
+{
+  "guide": [
+    {
+      "title": "Check demand first",
+      "text": "The request rate is steady. Track where the extra time is spent before you look for more capacity.",
+      "refs": [
+        "E01"
+      ]
+    },
+    {
+      "title": "Follow the slow request",
+      "text": "Most of the request time is inside the catalog database. Look for the reason those queries are waiting.",
+      "refs": [
+        "E02",
+        "E06"
+      ]
+    },
+    {
+      "title": "Find the common blocker",
+      "text": "Compare the database wait log with jobs that started near the alert. Check whether the same job appears across multiple slow requests.",
+      "refs": [
+        "E04",
+        "E05"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "load",
+      "label": "A surge in user traffic slowed search"
+    },
+    {
+      "id": "storage",
+      "label": "The database storage is slow"
+    },
+    {
+      "id": "lock",
+      "label": "A catalog import blocked queries"
+    }
+  ]
+}

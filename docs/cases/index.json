@@ -1,0 +1,12 @@
+[
+  {
+    "id": "checkout-down",
+    "name": "Checkout down",
+    "tag": "Payment failures"
+  },
+  {
+    "id": "search-slowdown",
+    "name": "Search slowdown",
+    "tag": "High latency"
+  }
+]

@@ -1,0 +1,43 @@
+{
+  "guide": [
+    {
+      "title": "Start with the impact",
+      "text": "The error spike is concentrated in payments. The cart still works, so start at the Checkout → Payment boundary.",
+      "refs": [
+        "E01",
+        "E03"
+      ]
+    },
+    {
+      "title": "Test the release theory",
+      "text": "The release happened shortly before the alert. Compare requests from the old and new checkout versions before you treat it as the cause.",
+      "refs": [
+        "E02",
+        "E03"
+      ]
+    },
+    {
+      "title": "Pick a check that can settle it",
+      "text": "Compare provider results by payment worker and key ID. This can tell you more than a service-wide average.",
+      "refs": [
+        "E04",
+        "E05",
+        "E06"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "release",
+      "label": "Checkout v2.18 broke payments"
+    },
+    {
+      "id": "key",
+      "label": "Some payment workers kept the retired key"
+    },
+    {
+      "id": "provider",
+      "label": "The payment provider is unreachable"
+    }
+  ]
+}

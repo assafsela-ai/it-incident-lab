@@ -1,0 +1,17 @@
+{
+  "answer": "lock",
+  "title": "The catalog import held a lock that blocked search.",
+  "explanation": "The import ran in one transaction during business hours. Live searches queued behind its write lock, even though demand and storage latency stayed steady.",
+  "refs": [
+    "E01",
+    "E04",
+    "E05",
+    "E06"
+  ],
+  "next": "Check the active lock owner. Verify that lock wait time and search p95 return to baseline after the import ends.",
+  "feedback": {
+    "load": "E01 shows request volume staying near baseline while latency rises.",
+    "storage": "E06 shows stable storage latency and a sharp rise in lock waits.",
+    "lock": "E04 links blocked searches to the import. E05 aligns the start time with the rise in latency."
+  }
+}

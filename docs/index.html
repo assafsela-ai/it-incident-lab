@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Practice IT incident triage with simulated metrics, logs, traces, and change records. Free and open source.">
+  <meta name="theme-color" content="#111512">
+  <title>IT Incident Lab</title>
+  <link rel="icon" href="./icon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to investigation</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">↯</span> IT Incident Lab</a>
+      <a href="https://github.com/assafsela-ai/it-incident-lab">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="shell" id="workspace">
+    <div id="loading" class="load-status" role="status">Loading the lab…</div>
+    <noscript><p>Enable JavaScript to use the interactive lab. The case files and skill are available on <a href="https://github.com/assafsela-ai/it-incident-lab">GitHub</a>.</p></noscript>
+    <div id="lab" hidden>
+      <section class="incident" aria-labelledby="case-title">
+        <div>
+          <div class="incident-meta"><span class="severity" id="severity"></span><span>SIMULATED INCIDENT</span></div>
+          <h1 id="case-title"></h1>
+          <p id="case-description"></p>
+        </div>
+        <nav class="case-select" aria-label="Choose a scenario">
+          <p>SCENARIOS</p>
+          <div id="case-buttons"></div>
+        </nav>
+      </section>
+      <div class="investigation">
+        <section class="signals" aria-labelledby="signal-title">
+          <div class="signal-header">
+            <div>
+              <h2 id="signal-title"></h2>
+              <p class="peak" id="peak"></p>
+            </div>
+            <div class="signal-meta"><span id="baseline"></span><span id="window"></span></div>
+          </div>
+          <div class="chart">
+            <div class="axis" id="axis" aria-hidden="true"></div>
+            <div class="plot" id="plot" role="group" aria-label="Metric samples"></div>
+          </div>
+          <div class="chart-legend"><span class="legend-marker" aria-hidden="true"></span> Nearby change <span id="sample-value"></span></div>
+          <section class="service-section" aria-labelledby="service-title">
+            <h2 id="service-title">Service path</h2>
+            <ol class="services" id="services"></ol>
+          </section>
+        </section>
+        <section class="evidence" id="evidence" aria-labelledby="evidence-title">
+          <div class="evidence-heading">
+            <h2 id="evidence-title">Evidence</h2>
+            <span id="evidence-count"></span>
+          </div>
+          <div class="filters" id="filters" role="group" aria-label="Filter evidence"></div>
+          <ul class="evidence-list" id="evidence-list"></ul>
+          <div class="inspector" id="inspector" tabindex="-1"></div>
+        </section>
+      </div>
+      <div class="decision-grid">
+        <section class="replay" aria-labelledby="replay-title">
+          <div class="replay-heading"><h2 id="replay-title">Guided replay</h2><span>PREWRITTEN</span></div>
+          <p class="step-label" id="step-label"></p>
+          <div class="replay-content" id="replay-content" aria-live="polite" aria-atomic="true"></div>
+          <div class="replay-actions">
+            <button id="previous-step" type="button" class="secondary">Previous</button>
+            <button id="next-step" type="button" class="secondary">Next step <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+        <section class="decision" aria-labelledby="decision-title">
+          <h2 id="decision-title">What caused the incident?</h2>
+          <fieldset>
+            <legend class="sr-only">Choose the best-supported hypothesis</legend>
+            <div id="hypotheses"></div>
+          </fieldset>
+          <button type="button" class="primary" id="reveal">Reveal the cause <span aria-hidden="true">↗</span></button>
+          <div id="solution-status" role="status"></div>
+          <div id="solution" tabindex="-1" hidden></div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="shell footer">
+    <span>IT Incident Lab · Free and open source</span>
+    <a href="https://github.com/assafsela-ai/it-incident-lab#use-the-skill">Use the skill in Codex or Claude Code <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>
